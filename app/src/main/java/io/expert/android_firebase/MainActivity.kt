@@ -31,7 +31,7 @@ class MainActivity : ComponentActivity() {
                     }
                     Box(modifier = Modifier.padding(innerPadding)) {
                         if (loggedIn) {
-                            Text("¡Sesión iniciada!")
+                            NotesScreen { loggedIn = false }
                         } else {
                             AuthScreen { loggedIn = true }
                         }
