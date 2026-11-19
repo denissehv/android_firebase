@@ -45,6 +45,7 @@ fun NotesScreen(onLogout: () -> Unit) {
     var content by remember { mutableStateOf("") }
     var notes by remember { mutableStateOf(listOf<Note>()) }
     var error by remember { mutableStateOf("") }
+    var editingId by remember { mutableStateOf<String?>(null) }
 
     // Escucha los cambios de las notas del usuario en tiempo real
     DisposableEffect(uid) {
@@ -101,23 +102,37 @@ fun NotesScreen(onLogout: () -> Unit) {
         Button(
             onClick = {
                 if (title.isNotBlank()) {
-                    db.collection("notes").add(
-                        hashMapOf(
-                            "title" to title.trim(),
-                            "content" to content.trim(),
-                            "userId" to uid
-                        )
-                    ).addOnFailureListener { error = it.message ?: "Error al guardar" }
+                    val id = editingId
+                    if (id == null) {
+                        db.collection("notes").add(
+                            hashMapOf(
+                                "title" to title.trim(),
+                                "content" to content.trim(),
+                                "userId" to uid
+                            )
+                        ).addOnFailureListener { error = it.message ?: "Error al guardar" }
+                    } else {
+                        db.collection("notes").document(id).update(
+                            mapOf(
+                                "title" to title.trim(),
+                                "content" to content.trim()
+                            )
+                        ).addOnFailureListener { error = it.message ?: "Error al actualizar" }
+                    }
                     title = ""
                     content = ""
+                    editingId = null
                 }
             },
             modifier = Modifier.fillMaxWidth()
-        ) { Text("Guardar nota") }
+        ) { Text(if (editingId == null) "Guardar nota" else "Actualizar nota") }
 
-        if (error.isNotEmpty()) {
-            Spacer(Modifier.height(8.dp))
-            Text(error, color = MaterialTheme.colorScheme.error)
+        if (editingId != null) {
+            TextButton(onClick = {
+                title = ""
+                content = ""
+                editingId = null
+            }) { Text("Cancelar edición") }
         }
 
         Spacer(Modifier.height(12.dp))
@@ -135,6 +150,11 @@ fun NotesScreen(onLogout: () -> Unit) {
                             Text(note.title, style = MaterialTheme.typography.titleMedium)
                             if (note.content.isNotEmpty()) Text(note.content)
                         }
+                        TextButton(onClick = {
+                            title = note.title
+                            content = note.content
+                            editingId = note.id
+                        }) { Text("Editar") }
                         TextButton(onClick = {
                             db.collection("notes").document(note.id).delete()
                         }) { Text("Borrar") }
