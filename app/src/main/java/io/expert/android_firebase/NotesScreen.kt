@@ -36,7 +36,7 @@ data class Note(
 )
 
 @Composable
-fun NotesScreen(onLogout: () -> Unit) {
+fun NotesScreen() {
     val auth = FirebaseAuth.getInstance()
     val db = FirebaseFirestore.getInstance()
     val uid = auth.currentUser?.uid ?: ""
@@ -69,20 +69,6 @@ fun NotesScreen(onLogout: () -> Unit) {
             .fillMaxSize()
             .padding(16.dp)
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text("Mis notas", style = MaterialTheme.typography.headlineMedium)
-            TextButton(onClick = {
-                auth.signOut()
-                onLogout()
-            }) { Text("Salir") }
-        }
-
-        Spacer(Modifier.height(12.dp))
-
         OutlinedTextField(
             value = title,
             onValueChange = { title = it },

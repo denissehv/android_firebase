@@ -17,7 +17,7 @@ fun AppNavigation(navController: NavHostController = rememberNavController()) {
         composable(Routes.SignUp.route) { SignUpScreen(navController) }
         composable(Routes.ForgotPassword.route) { ForgotPasswordScreen(navController) }
         composable(Routes.Home.route) {
-            NotesScreen(onLogout = {
+            HomeScreen(onLogout = {
                 navController.navigate(Routes.Login.route) {
                     popUpTo(Routes.Home.route) { inclusive = true }
                 }
