@@ -90,6 +90,7 @@ fun NotesScreen() {
                 if (title.isNotBlank()) {
                     val id = editingId
                     if (id == null) {
+                        AnalyticsManager.logNoteAction("crear")
                         db.collection("notes").add(
                             hashMapOf(
                                 "title" to title.trim(),
@@ -98,6 +99,7 @@ fun NotesScreen() {
                             )
                         ).addOnFailureListener { error = it.message ?: "Error al guardar" }
                     } else {
+                        AnalyticsManager.logNoteAction("actualizar")
                         db.collection("notes").document(id).update(
                             mapOf(
                                 "title" to title.trim(),
@@ -142,6 +144,7 @@ fun NotesScreen() {
                             editingId = note.id
                         }) { Text("Editar") }
                         TextButton(onClick = {
+                            AnalyticsManager.logNoteAction("borrar")
                             db.collection("notes").document(note.id).delete()
                         }) { Text("Borrar") }
                     }

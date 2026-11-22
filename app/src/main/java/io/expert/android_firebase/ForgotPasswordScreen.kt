@@ -15,6 +15,7 @@ fun ForgotPasswordScreen(navController: NavController) {
     var email by remember { mutableStateOf("") }
     var message by remember { mutableStateOf("") }
     var isError by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { AnalyticsManager.logScreenView("ForgotPassword") }
 
     Column(
         modifier = Modifier.fillMaxSize().padding(24.dp),
@@ -41,6 +42,7 @@ fun ForgotPasswordScreen(navController: NavController) {
                 } else {
                     auth.sendPasswordResetEmail(email.trim())
                         .addOnSuccessListener {
+                            AnalyticsManager.logButtonClick("recuperar_contrasena")
                             isError = false
                             message = "Te enviamos un correo para restablecer tu contraseña"
                         }

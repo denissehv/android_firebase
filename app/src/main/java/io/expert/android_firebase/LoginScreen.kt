@@ -16,6 +16,7 @@ fun LoginScreen(navController: NavController) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var message by remember { mutableStateOf("") }
+    LaunchedEffect(Unit) { AnalyticsManager.logScreenView("Login") }
 
     Column(
         modifier = Modifier.fillMaxSize().padding(24.dp),
@@ -50,6 +51,7 @@ fun LoginScreen(navController: NavController) {
                 } else {
                     auth.signInWithEmailAndPassword(email.trim(), password)
                         .addOnSuccessListener {
+                            AnalyticsManager.logLogin()
                             navController.navigate(Routes.Home.route) {
                                 popUpTo(Routes.Login.route) { inclusive = true }
                             }

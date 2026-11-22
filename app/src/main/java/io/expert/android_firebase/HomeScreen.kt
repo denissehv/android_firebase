@@ -16,6 +16,7 @@ import com.google.firebase.auth.FirebaseAuth
 fun HomeScreen(onLogout: () -> Unit) {
     var selectedTab by remember { mutableIntStateOf(0) }
     val titles = listOf("Notas", "Contactos", "Fotos")
+    LaunchedEffect(selectedTab) { AnalyticsManager.logScreenView(titles[selectedTab]) }
 
     Column(modifier = Modifier.fillMaxSize()) {
         Row(
