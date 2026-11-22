@@ -36,4 +36,8 @@ object AnalyticsManager {
     fun logNoteAction(action: String) {
         analytics.logEvent("note_action", bundleOf("action" to action))
     }
+
+    fun logContactAction(action: String) {
+        analytics.logEvent("contact_action", bundleOf("action" to action))
+    }
 }
