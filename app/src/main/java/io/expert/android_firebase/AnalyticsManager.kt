@@ -15,10 +15,10 @@ object AnalyticsManager {
         )
     }
 
-    fun logLogin() {
+    fun logLogin(method: String = "email") {
         analytics.logEvent(
             FirebaseAnalytics.Event.LOGIN,
-            bundleOf(FirebaseAnalytics.Param.METHOD to "email")
+            bundleOf(FirebaseAnalytics.Param.METHOD to method)
         )
     }
 
