@@ -40,15 +40,6 @@ fun HomeScreen(onLogout: () -> Unit) {
             modifier = Modifier.padding(horizontal = 16.dp)
         )
 
-        TextButton(onClick = {
-            com.google.firebase.crashlytics.FirebaseCrashlytics.getInstance()
-                .recordException(RuntimeException("Error no fatal de prueba"))
-        }) { Text("Forzar error (prueba de Crashlytics)") }
-
-        TextButton(onClick = {
-            Thread { throw RuntimeException("Cierre de prueba de Crashlytics") }.start()
-        }) { Text("Forzar cierre") }
-
         Box(modifier = Modifier.weight(1f)) {
             when (selectedTab) {
                 0 -> NotesScreen()
