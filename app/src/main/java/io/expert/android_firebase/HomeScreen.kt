@@ -17,6 +17,7 @@ fun HomeScreen(onLogout: () -> Unit) {
     var selectedTab by remember { mutableIntStateOf(0) }
     val titles = listOf("Notas", "Contactos", "Fotos")
     LaunchedEffect(selectedTab) { AnalyticsManager.logScreenView(titles[selectedTab]) }
+    LaunchedEffect(Unit) { RemoteConfigManager.init() }
 
     Column(modifier = Modifier.fillMaxSize()) {
         Row(
@@ -32,6 +33,12 @@ fun HomeScreen(onLogout: () -> Unit) {
                 onLogout()
             }) { Text("Salir") }
         }
+
+        Text(
+            RemoteConfigManager.welcomeMessage,
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.padding(horizontal = 16.dp)
+        )
 
         Box(modifier = Modifier.weight(1f)) {
             when (selectedTab) {

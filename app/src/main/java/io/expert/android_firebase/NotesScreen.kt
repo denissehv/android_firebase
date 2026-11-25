@@ -85,35 +85,37 @@ fun NotesScreen() {
         )
         Spacer(Modifier.height(8.dp))
 
-        Button(
-            onClick = {
-                if (title.isNotBlank()) {
-                    val id = editingId
-                    if (id == null) {
-                        AnalyticsManager.logNoteAction("crear")
-                        db.collection("notes").add(
-                            hashMapOf(
-                                "title" to title.trim(),
-                                "content" to content.trim(),
-                                "userId" to uid
-                            )
-                        ).addOnFailureListener { error = it.message ?: "Error al guardar" }
-                    } else {
-                        AnalyticsManager.logNoteAction("actualizar")
-                        db.collection("notes").document(id).update(
-                            mapOf(
-                                "title" to title.trim(),
-                                "content" to content.trim()
-                            )
-                        ).addOnFailureListener { error = it.message ?: "Error al actualizar" }
+        if (RemoteConfigManager.isButtonVisible) {
+            Button(
+                onClick = {
+                    if (title.isNotBlank()) {
+                        val id = editingId
+                        if (id == null) {
+                            AnalyticsManager.logNoteAction("crear")
+                            db.collection("notes").add(
+                                hashMapOf(
+                                    "title" to title.trim(),
+                                    "content" to content.trim(),
+                                    "userId" to uid
+                                )
+                            ).addOnFailureListener { error = it.message ?: "Error al guardar" }
+                        } else {
+                            AnalyticsManager.logNoteAction("actualizar")
+                            db.collection("notes").document(id).update(
+                                mapOf(
+                                    "title" to title.trim(),
+                                    "content" to content.trim()
+                                )
+                            ).addOnFailureListener { error = it.message ?: "Error al actualizar" }
+                        }
+                        title = ""
+                        content = ""
+                        editingId = null
                     }
-                    title = ""
-                    content = ""
-                    editingId = null
-                }
-            },
-            modifier = Modifier.fillMaxWidth()
-        ) { Text(if (editingId == null) "Guardar nota" else "Actualizar nota") }
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) { Text(if (editingId == null) "Guardar nota" else "Actualizar nota") }
+        }
 
         if (editingId != null) {
             TextButton(onClick = {
