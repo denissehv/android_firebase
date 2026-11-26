@@ -47,7 +47,6 @@ fun HomeScreen(onLogout: () -> Unit) {
                 else -> PhotosScreen()
             }
         }
-
         NavigationBar(windowInsets = WindowInsets(0, 0, 0, 0)) {
             NavigationBarItem(
                 selected = selectedTab == 0,
