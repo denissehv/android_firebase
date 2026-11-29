@@ -12,6 +12,12 @@ import androidx.navigation.NavController
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
 import kotlinx.coroutines.launch
+import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 
 @Composable
 fun LoginScreen(navController: NavController) {
@@ -36,7 +42,13 @@ fun LoginScreen(navController: NavController) {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text("Mis notas", style = MaterialTheme.typography.headlineMedium)
+        Image(
+            painter = painterResource(id = R.drawable.ic_firebase),
+            contentDescription = "Firebase",
+            modifier = Modifier.size(100.dp)
+        )
+        Spacer(Modifier.height(10.dp))
+        Text("Firebase Android", style = MaterialTheme.typography.headlineMedium)
         Spacer(Modifier.height(24.dp))
 
         OutlinedTextField(
@@ -67,12 +79,17 @@ fun LoginScreen(navController: NavController) {
                         .addOnFailureListener { message = it.message ?: "Error al iniciar sesión" }
                 }
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier  = Modifier.fillMaxWidth()
         ) { Text("Iniciar sesión") }
 
         Spacer(Modifier.height(8.dp))
 
-        OutlinedButton(
+        SocialMediaButton(
+            text = "Continuar con Google",
+            icon = R.drawable.ic_google,
+            color = Color(0xFFF1F1F1),
+            textColor = Color.Black,
+            borderColor = Color.Gray,
             onClick = {
                 scope.launch {
                     try {
@@ -80,38 +97,67 @@ fun LoginScreen(navController: NavController) {
                         val credential = GoogleAuthProvider.getCredential(idToken, null)
                         auth.signInWithCredential(credential)
                             .addOnSuccessListener { goHome("google") }
-                            .addOnFailureListener {
-                                message = it.message ?: "Error con Google"
-                            }
+                            .addOnFailureListener { message = it.message ?: "Error con Google" }
                     } catch (e: Exception) {
                         message = e.message ?: "No se pudo iniciar sesión con Google"
                     }
                 }
-            },
-            modifier = Modifier.fillMaxWidth()
-        ) { Text("Continuar con Google") }
+            }
+        )
 
         Spacer(Modifier.height(8.dp))
 
-        OutlinedButton(
+        SocialMediaButton(
+            text = "Continuar como invitado",
+            icon = R.drawable.ic_incognito,
+            color = Color(0xFF363636),
+            textColor = Color.White,
+            borderColor = Color(0xFF363636),
             onClick = {
                 auth.signInAnonymously()
                     .addOnSuccessListener { goHome("anonymous") }
                     .addOnFailureListener { message = it.message ?: "Error al entrar como invitado" }
-            },
-            modifier = Modifier.fillMaxWidth()
-        ) { Text("Entrar como invitado") }
-
-        TextButton(onClick = { navController.navigate(Routes.ForgotPassword.route) }) {
-            Text("¿Olvidaste tu contraseña?")
-        }
-        TextButton(onClick = { navController.navigate(Routes.SignUp.route) }) {
-            Text("¿No tienes cuenta? Regístrate")
-        }
+            }
+        )
 
         if (message.isNotEmpty()) {
             Spacer(Modifier.height(8.dp))
             Text(message, color = MaterialTheme.colorScheme.error)
+        }
+    }
+}
+
+@Composable
+fun SocialMediaButton(
+    text: String,
+    icon: Int,
+    color: Color,
+    textColor: Color,
+    borderColor: Color,
+    onClick: () -> Unit
+) {
+    Surface(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(50),
+        border = BorderStroke(1.dp, borderColor),
+        color = color
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center
+        ) {
+            Icon(
+                painter = painterResource(id = icon),
+                contentDescription = text,
+                modifier = Modifier.size(24.dp),
+                tint = Color.Unspecified
+            )
+            Spacer(Modifier.width(8.dp))
+            Text(text, color = textColor)
         }
     }
 }
