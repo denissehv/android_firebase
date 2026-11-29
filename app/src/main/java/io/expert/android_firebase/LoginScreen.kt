@@ -48,7 +48,7 @@ fun LoginScreen(navController: NavController) {
             modifier = Modifier.size(100.dp)
         )
         Spacer(Modifier.height(10.dp))
-        Text("Firebase Android", style = MaterialTheme.typography.headlineMedium)
+        Text("Firebase", style = MaterialTheme.typography.headlineMedium)
         Spacer(Modifier.height(24.dp))
 
         OutlinedTextField(
